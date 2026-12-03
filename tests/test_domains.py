@@ -24,4 +24,7 @@ class DomainTests(unittest.TestCase):
             self.assertNotIn('.test.kulikov.uk', route.read_text())
             hostname = migration.PUBLIC_HOSTNAMES.get(route.parent.name, f'{route.parent.name}.kulikov.uk')
             definition = yaml.safe_load(route.read_text())
-            self.assertEqual(definition['spec']['routes'][0]['match'], f'Host(`{hostname}`)')
+            expected = f'Host(`{hostname}`)'
+            if route.parent.name == 'sms-mail-bridge':
+                expected = 'Host(`sms-alert.kulikov.uk`) && Path(`/v1/sms-alert`) && Method(`POST`)'
+            self.assertEqual(definition['spec']['routes'][0]['match'], expected)

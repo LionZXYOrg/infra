@@ -20,3 +20,4 @@ resources:
   - replacevowelbot.yaml
   - localcontentshare.yaml
   - simlock.yaml
+  - sms-mail-bridge.yaml
