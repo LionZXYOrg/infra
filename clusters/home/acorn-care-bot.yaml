@@ -21,5 +21,5 @@ spec:
   targetNamespace: acorn-care-bot
   images:
   - name: ghcr.io/lionzxyorg/acorn-care-bot
-    newTag: sha-37837a5a557787e6290626f93a06712fce768e9a
-    digest: sha256:6d05e460c8d6e208e9e7a05de485933527065d2e6464cb2fd4a8c486dc7d04d2
+    newTag: sha-0f57c4e5a01a76ed4cc58f8c1d57c91dc5de78a5
+    digest: sha256:8b9e65430e3171f197c1a584766be74f8eb312e929edd51cc08376cedf97c7dc
