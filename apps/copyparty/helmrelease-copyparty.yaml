@@ -43,7 +43,7 @@ spec:
             image:
               repository: copyparty/ac
               tag: latest
-              digest: sha256:75c58da287339fc4fd93974b4f19b72a2e7efe5431edf405b4b3295f0662a711
+              digest: sha256:ffcff10d6af531bc237ab09a2df6e591fb46bfd580366e956f8c964f138d2a1c
               pullPolicy: IfNotPresent
             args:
             - --rproxy=-1
