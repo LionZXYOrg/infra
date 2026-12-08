@@ -89,6 +89,67 @@ merge into `master`; Flux deploys them automatically.
 For errors, run `flux logs --all-namespaces --level=error`.
 Restart affected Pods after a Secret change if they read it through environment variables.
 
+## SMS alerts to email
+
+The optional relay receives Telegram SMS Carbon Copy HTTPS requests and sends
+only a fixed email summary for a matching rule. It never puts the original
+SMS, verification codes, or reset links into Gmail. Telegram forwarding is
+independent. Unmatched messages do not generate email. The relay does not
+store incoming requests or write their contents to logs.
+
+**One-time setup before merging the deployment PR:** create the
+`sms-mail-bridge-config` Secret in the private SOPS repository following the
+[private secrets module workflow](#private-secrets-module). Use an SMTP
+identity that supports implicit TLS on TCP 465. Supply a verified sender and
+choose the connected Gmail mailbox as the one fixed recipient. Use a
+dedicated SMTP credential, not your main mailbox password.
+
+On your trusted workstation, with the private module initialized and the age
+identity available, run:
+
+```bash
+python3 scripts/secretctl.py add sms-mail-bridge sms-mail-bridge-config \
+  --prompt RELAY_TOKEN --prompt SMTP_HOST --prompt SMTP_USER \
+  --prompt SMTP_PASSWORD --prompt SMTP_FROM --prompt SMTP_TO --prompt SMS_RULES
+```
+
+Generate the relay token locally with `openssl rand -hex 32`. Do not put it in
+Git, the APK, or chat. Keep it for one-time app pairing. A rule requires
+multiple literal substrings from the received SMS template and an operator-written
+summary. Start with a synthetic rule, then replace it with only the alerts you
+want, for example:
+
+```json
+[{"contains_all":["From: TESTPARCEL","out for delivery"],"summary":"Parcel out for delivery. Check Telegram for details."}]
+```
+
+The default event title is `Receive SMS`. If your installed app uses another
+language, set `SMS_TITLE` in the same Secret to its exact normal SMS title
+(without any verification-code suffix). Do not create rules for authentication
+or financial messages.
+
+After the private Secret is merged and the public PR is merged, verify:
+
+```bash
+kubectl -n flux-system wait kustomization/sms-mail-bridge \
+  --for=condition=Ready --timeout=5m
+```
+
+Pair your app with `https://sms-alert.kulikov.uk/v1/sms-alert` using the relay
+token. No DNS change is needed if wildcard DNS already points at this cluster.
+You can keep your current signed Telegram SMS APK and add a Carbon Copy
+destination using the [local config generator](https://github.com/LionZXYAgent/telegram-sms/tree/edaec2e07223fc3eefcb1ad1160ea14a500c07da/contrib/sms-mail-bridge).
+A separately signed APK cannot update the official app in place; if you migrate,
+first back up the Telegram configuration and stop the old forwarder to avoid
+duplicates. Send a synthetic SMS to verify both Telegram and Gmail before relying
+on the relay. To roll back the integration, disable only that Carbon Copy
+destination. For SMTP failure, check relay readiness and provider configuration;
+restart the Deployment when you rotate its Secret because it reads it at startup.
+
+The vendored relay is from Telegram SMS fork commit
+`edaec2e07223fc3eefcb1ad1160ea14a500c07da`; its license is kept beside the source.
+Attach no real messages, addresses, tokens, or SMTP credentials to a public PR.
+
 ## Private secrets module
 
 `secrets/` is a Git submodule of the private [infra-secrets repository](https://github.com/LionZXYOrg/infra-secrets).
