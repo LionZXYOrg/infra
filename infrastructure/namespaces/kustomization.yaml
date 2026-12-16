@@ -13,6 +13,7 @@ resources:
 - psybot.yaml
 - replacevowelbot.yaml
 - simlock.yaml
+- sms-mail-bridge.yaml
 - traefik.yaml
 - transfersh.yaml
 - warden.yaml
