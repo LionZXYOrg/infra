@@ -175,8 +175,8 @@ spec:
           main:
             image:
               repository: ghcr.io/riddix/home-assistant-matter-hub
-              tag: 2.0.60
-              digest: sha256:6f869bb3ec0b53fef50a29a330a681b19d1590bb56db09d74c3bc2d8bc74a0c3
+              tag: 2.1.2
+              digest: sha256:ae694110c3687dbd937342cdc9a929c687d7d05fad668ab550c6637aad2388b9
               pullPolicy: IfNotPresent
             resources:
               requests:
