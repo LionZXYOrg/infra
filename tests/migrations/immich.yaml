@@ -10,9 +10,9 @@ charts:
     sha256: 60a593576f2a4c6a93ef384d9206a269a06d6124e50c969a382b58fd473628a9
   immich:
     chart: immich
-    version: 0.13.4
+    version: 0.14.0
     url: oci://ghcr.io/immich-app/immich-charts/immich
-    sha256: a7743d433fe99d23503c7ba7a749799dd97e32cb517d14b5976fc23e2e901f2b
+    sha256: cc2e71bb22d6f3e4a9a10f238a61fea57c6f40adec0c22cfd1d1ec22b4ba181a
 workloads: 4
 secrets:
 - immich-config
