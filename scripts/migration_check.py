@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import tarfile
 import tempfile
 import urllib.request
 import yaml
@@ -114,6 +115,24 @@ def check_preparation(root, name, contract, objects):
     require(not (root / 'apps' / name / 'README.md').exists(), f'{name}: use MIGRATION.md for storage commands')
 
 
+def template_chart(archive, lock, work):
+    # Helm 4.3.3 rejects external schema references. Immich 0.13.4 ships
+    # the referenced schema in its common subchart. Newer releases bundle it.
+    if (lock['chart'], lock['version']) != ('immich', '0.13.4'):
+        return archive
+    with tarfile.open(archive, 'r:gz') as package:
+        package.extractall(work, filter='data')
+    chart = work / 'immich'
+    path = chart / 'values.schema.json'
+    schema = json.loads(path.read_text())
+    common = json.loads((chart / 'charts/common/values.schema.json').read_text())
+    require(schema['$defs']['common'] == {'$ref': common['$id']},
+            'immich: bundled schema does not match the common reference')
+    schema['$defs']['common'] = common
+    path.write_text(json.dumps(schema))
+    return chart
+
+
 def render(root, name, contract, objects, cache):
     rendered = [o for o in objects if o['kind'] not in {'HelmRelease', 'HelmRepository'}]
     for hr in (o for o in objects if o['kind'] == 'HelmRelease'):
@@ -132,9 +151,10 @@ def render(root, name, contract, objects, cache):
                     archive.write_bytes(response.read())
         require(hashlib.sha256(archive.read_bytes()).hexdigest() == lock['sha256'], f'{name}: chart checksum mismatch')
         with tempfile.TemporaryDirectory() as work:
+            chart = template_chart(archive, lock, Path(work))
             values = Path(work) / 'values.yaml'
             values.write_text(yaml.safe_dump(hr['spec'].get('values', {})))
-            result = subprocess.run(['helm', 'template', hr['spec']['releaseName'], str(archive),
+            result = subprocess.run(['helm', 'template', hr['spec']['releaseName'], str(chart),
                                      '--namespace', contract.get('namespace', name), '--kube-version', '1.35.9', '-f', str(values)],
                                     capture_output=True, timeout=60)
             require(result.returncode == 0, f'{name}/{hr["metadata"]["name"]}: Helm render failed: ' + result.stderr.decode())
