@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import migration_check as migration
 
-PREVIOUS_IMAGE = ('vaultwarden/server:1.37.2-alpine@sha256:'
-                  'd16a304c2476fd787634ddde2c00be8fdfa1a72539438c626ece3686b5b88ab4')
+PREVIOUS_IMAGE = ('vaultwarden/server:1.37.5-alpine@sha256:'
+                  'bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191')
 
 
 @unittest.skipUnless(all(shutil.which(tool) for tool in ('docker', 'helm', 'kubectl')),
@@ -126,7 +126,7 @@ class WardenUpgradeTests(unittest.TestCase):
             try:
                 docker('volume', 'create', data_volume)
                 base = start(names[0], PREVIOUS_IMAGE, seed=True)
-                self.assertEqual(api(base, '/api/version'), '1.37.2')
+                self.assertEqual(api(base, '/api/version'), '1.37.5')
                 api(base, '/identity/accounts/register', 'POST', {
                     'email': email, 'name': 'Upgrade fixture', 'masterPasswordHash': password_hash,
                     'key': account_key, 'kdf': 0, 'kdfIterations': 600000})
@@ -138,7 +138,7 @@ class WardenUpgradeTests(unittest.TestCase):
 
                 for name in names[1:]:
                     base = start(name, container['image'])
-                    self.assertEqual(api(base, '/api/version'), '1.37.5')
+                    self.assertEqual(api(base, '/api/version'), '1.38.0')
                     self.assertIn(b'<html', request(base, '/')[1].lower())
                     token = authenticate(base)
                     saved = api(base, path, token=token)
