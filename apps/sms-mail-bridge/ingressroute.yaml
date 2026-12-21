@@ -1,0 +1,18 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: sms-mail-bridge
+spec:
+  entryPoints: [websecure]
+  routes:
+  - kind: Rule
+    match: Host(`sms-alert.kulikov.uk`) && Path(`/v1/sms-alert`) && Method(`POST`)
+    observability:
+      accessLogs: false
+    middlewares:
+    - name: sms-mail-bridge-rate-limit
+    - name: sms-mail-bridge-body-limit
+    services:
+    - name: sms-mail-bridge
+      port: 8080
+  tls: {}

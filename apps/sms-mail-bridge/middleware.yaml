@@ -1,0 +1,18 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: sms-mail-bridge-body-limit
+spec:
+  buffering:
+    maxRequestBodyBytes: 16384
+    memRequestBodyBytes: 16384
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: sms-mail-bridge-rate-limit
+spec:
+  rateLimit:
+    average: 10
+    period: 1m
+    burst: 4

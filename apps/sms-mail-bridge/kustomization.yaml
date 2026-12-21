@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: sms-mail-bridge
+resources:
+- deployment.yaml
+- service.yaml
+- ingressroute.yaml
+- middleware.yaml
+- networkpolicy.yaml
+configMapGenerator:
+- name: sms-mail-bridge-code
+  files:
+  - relay.py
