@@ -40,7 +40,7 @@ spec:
             image:
               repository: dutchcoders/transfer.sh
               tag: latest
-              digest: sha256:b4a30039aeec93f2fa754b054f2c5f6fc9033fedc0f119fc24a812ddf312d822
+              digest: sha256:8e031fe72d6cd12221c046eb9947ad889d77d771b767b837f002cd886d58c1bd
               pullPolicy: IfNotPresent
             resources:
               requests:

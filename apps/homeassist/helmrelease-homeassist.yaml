@@ -40,8 +40,8 @@ spec:
           main:
             image: &home-assistant-image
               repository: ghcr.io/home-assistant/home-assistant
-              tag: 2026.11.3
-              digest: sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847
+              tag: 2026.12.3
+              digest: sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae
               pullPolicy: IfNotPresent
             resources:
               requests:
@@ -98,8 +98,8 @@ spec:
           main:
             image: &matter-server-image
               repository: ghcr.io/matter-js/matterjs-server
-              tag: 1.6.0
-              digest: sha256:9eb98c839d0b4b07f9230b96ad52de570f7f2a7c286c5992b4c04b6b26c08a3f
+              tag: 1.6.2
+              digest: sha256:586a52ccca1f6818f852751c0df6668a5111fc25384bb24478a27b566b994dbb
               pullPolicy: IfNotPresent
             resources:
               requests:
@@ -175,8 +175,8 @@ spec:
           main:
             image:
               repository: ghcr.io/riddix/home-assistant-matter-hub
-              tag: 2.0.60
-              digest: sha256:6f869bb3ec0b53fef50a29a330a681b19d1590bb56db09d74c3bc2d8bc74a0c3
+              tag: 2.1.2
+              digest: sha256:ae694110c3687dbd937342cdc9a929c687d7d05fad668ab550c6637aad2388b9
               pullPolicy: IfNotPresent
             resources:
               requests:
@@ -260,7 +260,7 @@ spec:
             image:
               repository: openthread/border-router
               tag: latest
-              digest: sha256:df757a8f52e4777c68551ac363de30db2e47005b3cd8b73a95948fe899b221f0
+              digest: sha256:19f3dfb41160f932c9c29c5e1ebd7bd89691043263dd59e3f3ccf51caa9bf659
               pullPolicy: IfNotPresent
             command:
             - /usr/sbin/otbr-agent
