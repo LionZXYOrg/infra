@@ -24,7 +24,7 @@ class MigrationTests(unittest.TestCase):
     def test_chart_cannot_enable_signups_or_generate_credentials(self):
         v = release('warden')['spec']['values']
         self.assertFalse(v['signupsAllowed'])
-        self.assertEqual(v['image']['tag'].split('@')[0], '1.37.5-alpine')
+        self.assertRegex(v['image']['tag'], r'^1\.38\.0-alpine@sha256:[0-9a-f]{64}$')
         self.assertEqual(v['adminToken']['existingSecret'], 'warden-config')
         for integration in ('smtp', 'pushNotifications', 'yubico', 'duo'):
             self.assertEqual(v[integration]['existingSecret'], 'warden-config')
