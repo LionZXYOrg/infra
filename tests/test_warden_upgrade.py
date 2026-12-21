@@ -72,7 +72,8 @@ class WardenUpgradeTests(unittest.TestCase):
                 return result.stdout.strip()
 
             def request(base, path, method='GET', data=None, token=None, form=False):
-                headers = {}
+                # Vaultwarden 1.38 requires a client version on login.
+                headers = {'Bitwarden-Client-Version': '2026.10.2'}
                 if data is not None:
                     data = (urllib.parse.urlencode(data) if form else json.dumps(data)).encode()
                     headers['Content-Type'] = ('application/x-www-form-urlencoded' if form
