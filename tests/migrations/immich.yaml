@@ -5,9 +5,9 @@ source:
 charts:
   immich-backend:
     chart: app-template
-    version: 5.3.0
-    url: https://bjw-s-labs.github.io/helm-charts/other/app-template-5.3.0.tgz
-    sha256: 60a593576f2a4c6a93ef384d9206a269a06d6124e50c969a382b58fd473628a9
+    version: 5.4.0
+    url: https://bjw-s-labs.github.io/helm-charts/other/app-template-5.4.0.tgz
+    sha256: 7081650bdbbb0876f4b0c2a2ea0bcb76c3ce8687783deeece6f46303e057b1f8
   immich:
     chart: immich
     version: 0.14.0
