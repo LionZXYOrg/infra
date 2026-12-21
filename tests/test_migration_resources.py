@@ -25,6 +25,18 @@ def containers(value):
 
 
 class MigrationResourceTests(unittest.TestCase):
+    def test_immich_rejects_invalid_common_chart_values(self):
+        contract = migration.load(ROOT / 'tests/migrations/immich.yaml')
+        release = next(obj for obj in migration.definitions(ROOT, 'immich')
+                       if obj['kind'] == 'HelmRelease' and obj['metadata']['name'] == 'immich')
+        controller = release['spec']['values']['server']['controllers']['main']
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory)
+            migration.render(ROOT, 'immich', contract, [release], cache)
+            controller['replicas'] = 'not-an-integer'
+            with self.assertRaisesRegex(ValueError, r'server/controllers/main/replicas'):
+                migration.render(ROOT, 'immich', contract, [release], cache)
+
     def test_rendered_applications_and_restore_helpers_have_no_compute_limits(self):
         with tempfile.TemporaryDirectory() as directory:
             for name, contract in migration.contracts():
