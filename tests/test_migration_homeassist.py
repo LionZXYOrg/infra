@@ -35,7 +35,9 @@ class MigrationTests(unittest.TestCase):
             })
         self.assertEqual(env['HAMH_HOME_ASSISTANT_ACCESS_TOKEN']['valueFrom']['secretKeyRef']['name'],
                          'homeassist-config')
-        self.assertEqual(set(env['HAMH_HTTP_IP_WHITELIST'].split(',')), {'192.168.1.0/24', '127.0.0.1', '::1'})
+        self.assertEqual(set(env['HAMH_HTTP_IP_WHITELIST'].split(',')), {
+            '192.168.1.0/24', '192.168.68.0/24', '127.0.0.1', '::1',
+        })
         self.assertEqual(env['HAMH_HTTP_PORT'], '8482')
         self.assertEqual(v['service']['matter-hub']['type'], 'ClusterIP')
         for name in ('startup', 'readiness', 'liveness'):

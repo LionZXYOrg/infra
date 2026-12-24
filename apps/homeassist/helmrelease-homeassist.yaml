@@ -229,7 +229,7 @@ spec:
                     key: HAMH_HOME_ASSISTANT_ACCESS_TOKEN
               HAMH_LOG_LEVEL: info
               HAMH_HTTP_PORT: '8482'
-              HAMH_HTTP_IP_WHITELIST: '192.168.1.0/24,127.0.0.1,::1'
+              HAMH_HTTP_IP_WHITELIST: '192.168.1.0/24,192.168.68.0/24,127.0.0.1,::1'
               HAMH_HTTP_AUTH_USERNAME:
                 valueFrom:
                   secretKeyRef:

@@ -194,8 +194,8 @@ The Deployment tests use disposable credentials and make sure that unauthorized 
 
 Open `http://192.168.1.150:8482/` from a trusted home connection.
 The web UI, API and WebSocket use HTTP Basic authentication.
-HAMH allows clients from `192.168.1.0/24` and loopback. A VPN that routes a
-different source subnet needs that subnet added to `HAMH_HTTP_IP_WHITELIST`.
+HAMH allows clients from `192.168.1.0/24`, `192.168.68.0/24` and loopback.
+VPN clients must reach the server from an allowed source subnet.
 HTTP sends credentials without encryption. Keep port 8482 off the internet.
 
 Deploy the private `homeassist/hamh-http-auth` Secret first. Both keys are required.
