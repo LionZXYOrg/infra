@@ -190,6 +190,28 @@ This helper uses `secretctl.py` to encrypt a random password and its authenticat
 Commit and push the private module before updating its pointer in the public repository.
 The Deployment tests use disposable credentials and make sure that unauthorized requests and writes fail.
 
+## Matter Hub web login
+
+Open `http://192.168.1.150:8482/` from a trusted home connection.
+The web UI, API and WebSocket use HTTP Basic authentication.
+HAMH allows clients from `192.168.1.0/24`, `192.168.68.0/24` and loopback.
+VPN clients must reach the server from an allowed source subnet.
+HTTP sends credentials without encryption. Keep port 8482 off the internet.
+
+Deploy the private `homeassist/hamh-http-auth` Secret first. Both keys are required.
+On a Mac with cluster admin access, copy the password for user `hamh` to the clipboard:
+
+```bash
+kubectl --kubeconfig "$HOME/.kube/home-k3s.yaml" -n homeassist get secret hamh-http-auth \
+  -o jsonpath='{.data.password}' | base64 -D | pbcopy
+```
+
+An anonymous request to `/` from the LAN should return 401. The health probe
+at `/api/health/live` stays accessible without credentials.
+To rotate the password, use `python3 scripts/secretctl.py set homeassist hamh-http-auth --prompt password`.
+Once Flux has applied the private change, run
+`kubectl -n homeassist rollout restart deployment/homeassist-matter-hub` to reload it.
+
 ## Matter over Thread
 
 Home Assistant uses the ZBT-2 radio through a separate OpenThread Border Router.

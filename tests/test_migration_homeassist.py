@@ -14,7 +14,9 @@ class MigrationTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which('kubectl'), 'kubectl needed for Kustomize rendering')
     def test_only_ha_hostname_reaches_the_existing_https_service(self):
         rendered = subprocess.check_output(['kubectl', 'kustomize', str(APP)], timeout=30)
-        route = next(obj for obj in yaml.safe_load_all(rendered) if obj['kind'] == 'IngressRoute')
+        routes = [obj for obj in yaml.safe_load_all(rendered) if obj['kind'] in ('Ingress', 'IngressRoute', 'HTTPRoute')]
+        self.assertEqual(len(routes), 1)
+        route = routes[0]
         self.assertEqual(route['metadata']['namespace'], 'homeassist')
         self.assertEqual(route['spec']['entryPoints'], ['websecure'])
         self.assertEqual(route['spec']['tls'], {})
@@ -22,6 +24,26 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(len(rules), 1)
         self.assertEqual(rules[0]['match'], 'Host(`ha.kulikov.uk`)')
         self.assertEqual(rules[0]['services'], [{'name': 'homeassist-homeassistant', 'port': 8123}])
+
+    def test_matter_hub_requires_its_own_login_and_limits_http_clients(self):
+        v = values()
+        hub = v['controllers']['matter-hub']['containers']['main']
+        env = hub['env']
+        for key in ('username', 'password'):
+            self.assertEqual(env['HAMH_HTTP_AUTH_' + key.upper()], {
+                'valueFrom': {'secretKeyRef': {'name': 'hamh-http-auth', 'key': key}},
+            })
+        self.assertEqual(env['HAMH_HOME_ASSISTANT_ACCESS_TOKEN']['valueFrom']['secretKeyRef']['name'],
+                         'homeassist-config')
+        self.assertEqual(set(env['HAMH_HTTP_IP_WHITELIST'].split(',')), {
+            '192.168.1.0/24', '192.168.68.0/24', '127.0.0.1', '::1',
+        })
+        self.assertEqual(env['HAMH_HTTP_PORT'], '8482')
+        self.assertEqual(v['service']['matter-hub']['type'], 'ClusterIP')
+        for name in ('startup', 'readiness', 'liveness'):
+            probe = hub['probes'][name]
+            self.assertTrue(probe['enabled'])
+            self.assertEqual(probe['spec']['httpGet'], {'port': 8482, 'path': '/api/health/live'})
 
     def test_matter_discovery_and_hardware_stay_on_the_selected_node(self):
         v = values()
