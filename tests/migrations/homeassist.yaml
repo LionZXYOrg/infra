@@ -6,6 +6,7 @@ charts:
     sha256: 7081650bdbbb0876f4b0c2a2ea0bcb76c3ce8687783deeece6f46303e057b1f8
 workloads: 4
 secrets:
+- hamh-http-auth
 - homeassist-config
 mounts:
 - /config
