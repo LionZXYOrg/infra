@@ -9,6 +9,7 @@ resources:
 - immich.yaml
 - k3s-mcp.yaml
 - localcontentshare.yaml
+- mount-holly-bot.yaml
 - obsidian.yaml
 - psybot.yaml
 - replacevowelbot.yaml

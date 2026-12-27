@@ -13,6 +13,8 @@ resources:
   - homeassist.yaml
   - acorn-care-bot-source.yaml
   - acorn-care-bot.yaml
+  - mount-holly-bot-source.yaml
+  - mount-holly-bot.yaml
   - telegram-bot-suite.yaml
   - copyparty.yaml
   - transfersh.yaml

@@ -1,0 +1,14 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: mount-holly-bot
+  namespace: flux-system
+spec:
+  suspend: true
+  interval: 1h
+  url: https://github.com/LionZXYOrg/mount-holly-bot
+  ref:
+    commit: APP_COMMIT_SHA
+  ignore: |
+    /*
+    !/deploy

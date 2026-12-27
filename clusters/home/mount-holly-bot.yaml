@@ -1,0 +1,25 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: mount-holly-bot
+  namespace: flux-system
+spec:
+  suspend: true
+  dependsOn:
+    - name: infra-namespaces
+    - name: cluster-secrets
+  interval: 1m
+  retryInterval: 30s
+  timeout: 5m
+  path: ./deploy/standalone
+  prune: true
+  deletionPolicy: Orphan
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: mount-holly-bot
+  targetNamespace: mount-holly-bot
+  images:
+    - name: ghcr.io/lionzxyorg/mount-holly-bot
+      newTag: sha-APP_COMMIT_SHA
+      digest: APP_IMAGE_DIGEST
