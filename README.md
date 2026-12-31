@@ -287,6 +287,11 @@ chart-major upgrades behind human review and backups.
 
 ## Simlock: K3s gateway + Raspberry Pi 5 + Khadas Edge2
 
+The gateway is paused at zero replicas. Flux keeps the storage claim and route in place.
+The Pi 5 and Edge2 workers cannot connect while the gateway is paused.
+To resume service, revert the pause commit through a pull request.
+After Flux starts the gateway, use the checks below.
+
 ### Assumptions
 
 - The existing K3s/Flux stack in this repository is machine 1; it runs the **gateway only**.

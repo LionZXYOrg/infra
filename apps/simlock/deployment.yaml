@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: simlock-gateway
 spec:
-  replicas: 1
+  replicas: 0
   revisionHistoryLimit: 2
   strategy:
     type: Recreate

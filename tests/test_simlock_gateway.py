@@ -68,7 +68,13 @@ class SimlockGatewayTests(unittest.TestCase):
 
     def test_gateway_has_persistent_state_without_emulator_devices(self):
         deployment = self.load('apps/simlock/deployment.yaml')[0]
-        self.assertEqual(deployment['spec']['replicas'], 1)
+        self.assertEqual(deployment['spec']['replicas'], 0)
+        resources = self.load('apps/simlock/kustomization.yaml')[0]['resources']
+        self.assertIn('deployment.yaml', resources)
+        self.assertIn('storage.yaml', resources)
+        claim = self.load('apps/simlock/storage.yaml')[0]['metadata']
+        self.assertEqual(claim['name'], 'simlock-gateway-state')
+        self.assertEqual(claim['annotations']['kustomize.toolkit.fluxcd.io/prune'], 'disabled')
         pod = deployment['spec']['template']['spec']
         self.assertFalse(pod['automountServiceAccountToken'])
         self.assertTrue(pod['securityContext']['runAsNonRoot'])
