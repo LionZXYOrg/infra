@@ -271,7 +271,7 @@ spec:
             image:
               repository: openthread/border-router
               tag: latest
-              digest: sha256:19f3dfb41160f932c9c29c5e1ebd7bd89691043263dd59e3f3ccf51caa9bf659
+              digest: sha256:b4b20a1b732e58f2249188df59de25d31797b6588d94f2e6a5226027447efd23
               pullPolicy: IfNotPresent
             command:
             - /usr/sbin/otbr-agent
